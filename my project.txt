@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚡ CYBER COMPUTER LAB ⚡ - Science 8</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 50%, #0a0f1a, #03060c);
+            font-family: 'Courier New', 'Fira Code', monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            cursor: crosshair;
+        }
+
+        /* glitch effect on container */
+        .step-container {
+            background: rgba(0, 10, 20, 0.75);
+            backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 25px;
+            max-width: 900px;
+            width: 100%;
+            border: 2px solid #0ff;
+            box-shadow: 0 0 25px cyan, inset 0 0 10px rgba(0,255,255,0.2);
+            transition: 0.2s;
+            animation: borderPulse 1.5s infinite alternate;
+        }
+
+        @keyframes borderPulse {
+            0% { border-color: #0ff; box-shadow: 0 0 15px cyan; }
+            100% { border-color: #f0f; box-shadow: 0 0 35px magenta; }
+        }
+
+        .progress-bar {
+            background: #11212e;
+            border-radius: 30px;
+            height: 16px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px #000;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, cyan, magenta);
+            width: 0%;
+            height: 100%;
+            border-radius: 30px;
+            transition: width 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 0 12px cyan;
+        }
+
+        .step-card {
+            background: #07121ed9;
+            border-radius: 28px;
+            padding: 28px;
+            margin-bottom: 25px;
+            border: 1px solid cyan;
+            transform: scale(1);
+            transition: 0.2s;
+            animation: fadeSlide 0.5s ease;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Courier New', monospace;
+            font-size: 28px;
+            background: linear-gradient(135deg, cyan, #ff66ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 8px rgba(0,255,255,0.5);
+            letter-spacing: 2px;
+        }
+
+        .content-text {
+            color: #b5f0ff;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .ascii-art {
+            font-family: monospace;
+            font-size: 10px;
+            background: #00000066;
+            padding: 12px;
+            border-radius: 20px;
+            text-align: center;
+            white-space: pre;
+            color: #0f0;
+            border: 1px solid lime;
+            overflow-x: auto;
+        }
+
+        .glow-button {
+            background: #0f212e;
+            border: 1px solid cyan;
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-family: monospace;
+            color: cyan;
+            cursor: pointer;
+            transition: 0.1s linear;
+            margin: 5px;
+        }
+
+        .glow-button:active {
+            transform: scale(0.96);
+            background: cyan;
+            color: black;
+        }
+
+        .term {
+            background: #1a2f3f;
+            padding: 8px 18px;
+            border-radius: 40px;
+            color: #0ff;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid cyan;
+            font-family: monospace;
+        }
+
+        .term:hover {
+            background: cyan;
+            color: black;
+            box-shadow: 0 0 12px cyan;
+        }
+
+        .definition {
+            background: #000d17;
+            padding: 15px;
+            border-radius: 18px;
+            border-left: 8px solid magenta;
+            font-weight: bold;
+            margin-top: 18px;
+        }
+
+        .quiz-option {
+            background: #0f212e;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 50px;
+            cursor: pointer;
+            text-align: center;
+            border: 1px solid cyan;
+            transition: 0.07s linear;
+        }
+
+        .quiz-option:active {
+            background: cyan;
+            color: black;
+            transform: scale(0.98);
+        }
+
+        .score-board {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #000000aa;
+            backdrop-filter: blur(8px);
+            padding: 8px 18px;
+            border-radius: 40px;
+            border: 1px solid gold;
+            color: gold;
+            font-weight: bold;
+            font-family: monospace;
+            z-index: 999;
+        }
+
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #000000aa;
+            border-radius: 50px;
+            padding: 8px 14px;
+            cursor: pointer;
+            border: 1px solid cyan;
+            color: cyan;
+            font-size: 20px;
+            z-index: 999;
+        }
+
+        .nav-btn {
+            background: linear-gradient(90deg, #0f2b3b, #1a2a3a);
+            border: 1px solid cyan;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: cyan;
+            cursor: pointer;
+            transition: 0.1s;
+            flex: 1;
+            text-align: center;
+            font-family: monospace;
+        }
+
+        .nav-btn:active {
+            background: cyan;
+            color: black;
+            transform: scale(0.97);
+        }
+
+        .step-counter {
+            text-align: center;
+            margin-top: 15px;
+            color: #7fcdff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="score-board" id="scoreDisplay">⭐ SCORE: 0</div>
+<div class="music-control" id="musicToggle">🔊 MUSIC OFF</div>
+
+<div class="step-container" id="app">
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="step-card" id="stepContent">
+        <!-- dynamic pumped content -->
+    </div>
+    <div class="nav-buttons" style="display: flex; gap: 15px;">
+        <button class="nav-btn" id="prevBtn" disabled>◀ BACK</button>
+        <button class="nav-btn" id="nextBtn">NEXT 🔥</button>
+    </div>
+    <div class="step-counter" id="stepCounter"></div>
+    <div class="ascii-art" style="margin-top: 15px;">
+        ╔══════════════════╗
+        ║   💾 1960s ROOM  ║
+        ║   ████████████   ║
+        ║   ▼ TODAY ▼      ║
+        ║   [ ⌨️🖱️💻 ]     ║
+        ╚══════════════════╝
+    </div>
+</div>
+
+<script>
+    let score = 0;
+    let musicOn = false;
+    let audioContext = null;
+
+    function updateScoreUI() {
+        document.getElementById('scoreDisplay').innerHTML = `⭐ SCORE: ${score}`;
+    }
+
+    function playGlitchSound() {
+        if(!musicOn) return;
+        try {
+            if(!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+            osc.connect(gain);
+            gain.connect(audioContext.destination);
+            osc.frequency.value = 880;
+            gain.gain.value = 0.1;
+            osc.start();
+            gain.gain.exponentialRampToValueAtTime(0.00001, audioContext.currentTime + 0.3);
+            osc.stop(audioContext.currentTime + 0.2);
+        } catch(e) { console.log("audio needs user interaction first"); }
+    }
+
+    // Full steps (English, exciting)
+    const steps = [
+        { title: "💾💥 1960s GIANT BEAST", text: `<p><strong>SCIENCE 8 - Computers</strong></p><p>A computer filled a VERY LARGE ROOM. Same power as today's laptop?! YES. Portable = Laptop / Notebook / Palmtop (lap = knee, palm = hand).</p><div class="ascii-art">┌──────────────┐\n│  ROOM SIZE!  │\n│  [████████]  │\n└──────────────┘  →  💻</div>`, quiz: null },
+        { title: "🖱️ PARTS - CLICK THEM", text: `<div class="term-buttons" id="termsArea"><button class="term" data-def="Screen that shows info">MONITOR</button><button class="term" data-def="Prints on paper">PRINTER</button><button class="term" data-def="Moves cursor">MOUSE</button><button class="term" data-def="Type commands">KEYBOARD</button></div><div id="definitionBox" class="definition" style="display:none;">⚡ Click any part ⚡</div>`, quiz: null },
+        { title: "⚙️ HARDWARE / SOFTWARE", text: `<p><strong>🔧 TERMS (click each)</strong></p><div class="term-buttons" id="termsArea2"><button class="term" data-def="Physical equipment: computer, printer, mouse">HARDWARE</button><button class="term" data-def="Set of instructions for computer">PROGRAM</button><button class="term" data-def="Programs stored on disk">SOFTWARE</button><button class="term" data-def="Data put IN">INPUT</button><button class="term" data-def="Results produced">OUTPUT</button></div><div id="definitionBox2" class="definition" style="display:none;">💡 tap a term</div>`, quiz: null },
+        { title: "🧠🧨 ROM vs RAM (epic battle)", text: `<p><strong>ROM</strong> = permanent, built-in, never changes. <strong>RAM</strong> = temporary, loses data when power off. <span style="color:#ff8888;">⚠️ WARNING: if you don't save → data vanishes!!</span></p><div class="ascii-art">┌────ROM────┐  ┌────RAM────┐\n│🔒 PERMA   │  │🧠 TEMP    │\n│NO CHANGE  │  │DIES IF OFF│\n└───────────┘  └───────────┘</div>`, quiz: { question: "💀 Why MUST you save before switching off?", options: ["Because ROM is full", "Because RAM is temporary and data is lost 💾", "Because the computer explodes"], correct: 1, explanation: "🔥 CORRECT! RAM forgets everything when power is gone. Save to disk!" } },
+        { title: "💽 DISKS: FLOPPY + HARD", text: `<p><strong>FLOPPY DISK</strong> : portable, slow, small storage.<br><strong>HARD DISK</strong> : built-in, fast, HUGE storage.</p><div class="ascii-art">💾 FLOPPY 🐌  |  🔩 HARD DISK 🚀</div>`, quiz: null },
+        { title: "📡 MODEM + CD-ROM POWER", text: `<p><strong>MODEM</strong> = connects to phone line → send data between computers.<br><strong>CD-ROM</strong> = read-only, stores encyclopedias, games, pictures.</p><div class="ascii-art">📞🌐 MODEM → INTERNET   |   💿 CD-ROM → 700MB+</div>`, quiz: null },
+        { title: "🤖 FINAL: Humans vs Computers", text: `<p><strong>"Computers are programmed; people are not"</strong><br>✨ What can humans do that AI will never do?<br>❤️ Creativity, emotions, ethics, dreams.</p><div class="glow-button" id="bonusPointsBtn" style="display:inline-block;">🎁 +50 BONUS (answer in your head)</div>`, quiz: null }
+    ];
+
+    let currentStep = 0;
+    const totalSteps = steps.length;
+
+    const stepContent = document.getElementById('stepContent');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const stepCounterSpan = document.getElementById('stepCounter');
+    const progressFill = document.getElementById('progressFill');
+
+    function updateProgress() {
+        let percent = ((currentStep + 1) / totalSteps) * 100;
+        progressFill.style.width = percent + '%';
+        stepCounterSpan.innerText = `🔷 STEP ${currentStep+1} / ${totalSteps} 🔷`;
+    }
+
+    function attachTerms(areaId, defBoxId) {
+        const terms = document.querySelectorAll(`#${areaId} .term`);
+        const defBox = document.getElementById(defBoxId);
+        if(!defBox) return;
+        terms.forEach(term => {
+            term.onclick = () => {
+                defBox.style.display = 'block';
+                defBox.innerHTML = `📘 DEFINITION: ${term.getAttribute('data-def')}`;
+                playGlitchSound();
+                score += 5;
+                updateScoreUI();
+                setTimeout(() => { defBox.style.opacity = '0.9'; }, 50);
+            };
+        });
+    }
+
+    function attachQuizEvents() {
+        const quizDiv = document.getElementById('quizContainer');
+        if(!quizDiv) return;
+        const opts = document.querySelectorAll('.quiz-option');
+        opts.forEach(opt => {
+            opt.onclick = () => {
+                const isCorrect = opt.getAttribute('data-correct') === 'true';
+                const fbDiv = document.getElementById('quizFeedback');
+                if(isCorrect) {
+                    fbDiv.innerHTML = `<div style="background:#0b4b2e; padding:12px; border-radius:20px;">✅ CORRECT! +20 POINTS 🎉 ${steps[currentStep].quiz.explanation}</div>`;
+                    score += 20;
+                    updateScoreUI();
+                    playGlitchSound();
+                } else {
+                    fbDiv.innerHTML = `<div style="background:#6e2a2a; padding:12px; border-radius:20px;">❌ WRONG. RAM is temporary! Try again.</div>`;
+                }
+            };
+        });
+    }
+
+    function renderStep() {
+        const step = steps[currentStep];
+        let html = `<h1>${step.title}</h1><div class="content-text">${step.text}</div>`;
+        if(step.quiz) {
+            let qh = `<div id="quizContainer" style="margin-top:20px;"><p><strong>⚠️ ${step.quiz.question}</strong></p>`;
+            step.quiz.options.forEach((opt,idx) => {
+                let isCor = (idx === step.quiz.correct);
+                qh += `<div class="quiz-option" data-correct="${isCor}">${opt}</div>`;
+            });
+            qh += `<div id="quizFeedback"></div></div>`;
+            html += qh;
+        }
+        stepContent.innerHTML = html;
+        updateProgress();
+
+        if(currentStep === 1) attachTerms('termsArea', 'definitionBox');
+        if(currentStep === 2) attachTerms('termsArea2', 'definitionBox2');
+        if(step.quiz) attachQuizEvents();
+
+        if(currentStep === totalSteps-1) {
+            const bonusBtn = document.getElementById('bonusPointsBtn');
+            if(bonusBtn) {
+                bonusBtn.onclick = () => {
+                    score += 50;
+                    updateScoreUI();
+                    bonusBtn.innerText = "🎉 BONUS CLAIMED! +50 🎉";
+                    bonusBtn.style.opacity = "0.7";
+                    playGlitchSound();
+                };
+            }
+        }
+
+        prevBtn.disabled = (currentStep === 0);
+        nextBtn.innerText = (currentStep === totalSteps-1) ? "🏁 END GAME" : "NEXT ⚡";
+    }
+
+    function nextStep() {
+        if(currentStep < totalSteps-1) {
+            currentStep++;
+            renderStep();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            playGlitchSound();
+        } else if (currentStep === totalSteps-1) {
+            alert(`🔥🏆 GAME OVER! YOUR SCORE: ${score} 🏆🔥\n\nShare your final discussion with your teacher. You are more creative than any computer!`);
+        }
+    }
+
+    function prevStep() {
+        if(currentStep > 0) {
+            currentStep--;
+            renderStep();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    }
+
+    // Music toggle (fake synth vibe)
+    const musicToggle = document.getElementById('musicToggle');
+    musicToggle.onclick = () => {
+        musicOn = !musicOn;
+        musicToggle.innerText = musicOn ? "🎧 SYNTH ON" : "🔇 MUSIC OFF";
+        if(musicOn) {
+            try {
+                if(!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                audioContext.resume();
+            } catch(e) {}
+        }
+    };
+
+    prevBtn.onclick = prevStep;
+    nextBtn.onclick = nextStep;
+
+    renderStep();
+    updateScoreUI();
+</script>
+</body>
+</html>
